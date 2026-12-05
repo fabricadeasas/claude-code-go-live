@@ -25,9 +25,19 @@ A `dev` nasce quando o projeto ganha um ambiente de testes: ao montar a publica�
 | Só "publica", "sobe", "manda", sem dizer onde | Pergunte o destino, uma vez: "No ambiente de testes ou no ar para todo mundo?" |
 
 - Produção pede cuidado redobrado: só vá para lá quando a pessoa disser produção com todas as letras ("produção", "no ar para todo mundo", "para os clientes"). Na dúvida sobre o destino, pergunte; nunca suponha produção.
-- Com o destino claro, o pedido já é a autorização para todas as etapas até lá. Não pare para perguntar "posso salvar?", "posso juntar?", "posso publicar?" no meio do caminho, e não fale em commit, push ou merge.
+- Com o destino claro, o pedido já é a autorização para todas as etapas até lá, inclusive abrir e juntar os pedidos de junção (pull requests) do caminho. Não pare para perguntar "posso salvar?", "posso abrir o pedido?", "posso juntar?", "posso publicar?" no meio do caminho, e não fale em commit, push ou merge.
 - Pare no meio só quando algo impedir de verdade: teste falhando, conflito que pede uma decisão dela, login expirado, algo crítico na lista de segurança da primeira publicação, ou uma ação destrutiva que não estava no pedido (por exemplo, uma mudança que apaga dados do banco). Diga em que ponto parou e por quê.
 - Nunca leve nada para o ambiente de testes ou para produção por iniciativa sua. Sem o pedido, a mudança fica no rascunho (ou na `dev`) e entra em PENDÊNCIAS ("Guardado num rascunho, sem publicar" ou "No ambiente de testes, ainda não publicado em produção").
+
+### Oferecer publicar: uma pergunta só, com o destino
+Terminou uma mudança e a pessoa não pediu para publicar? Ofereça o próximo degrau da esteira com uma pergunta só. O sim vale para o caminho inteiro até lá.
+- Mudança salva no rascunho: "Publico no ambiente de testes ou deixo guardado no rascunho?"
+- Mudança já no ambiente de testes: "Publico em produção?"
+
+Nunca ofereça como próximo passo "salvar", "abrir um pedido de junção" ou "juntar o rascunho", e nunca peça uma aprovação para abrir o pedido e outra para juntar.
+
+### Deixar engatilhado: o único pedido de junção que espera
+Pedido de junção aberto e parado, esperando aprovação, só quando a pessoa pede para deixar algo engatilhado ("deixa pronto para ir ao ar quando eu liberar"). Isso não é o dia a dia. Como fazer está na skill `fabrica-de-asas-no-ar:versionamento-publicar-prod`, em "Deixar engatilhado".
 
 ## As skills de versionamento, com o rascunho
 Continue usando as skills `fabrica-de-asas:versionamento-*`, com estes ajustes:

@@ -14,7 +14,7 @@ Produção pede cuidado redobrado. Siga por aqui só quando a pessoa disser prod
 Quando a pessoa pede produção, ela já autorizou todas as etapas: salvar, passar pelo ambiente de testes, levar para produção e conferir. Faça tudo de uma vez. Não pergunte "posso publicar?" no meio e não fale em commit, push, merge ou pull request.
 
 Pergunte só quando:
-- Ela não pediu para publicar: foi você que percebeu que valeria. Ofereça em uma frase e espere.
+- Ela não pediu para publicar: foi você que percebeu que valeria. Ofereça com uma pergunta só ("Publico em produção?") e espere. O sim vale para o caminho inteiro; não peça outro ok para abrir ou juntar o pedido de junção.
 - O destino não ficou claro (veja acima).
 - A lista de segurança da primeira publicação encontrou algo crítico ou que só ela pode decidir.
 - A publicação faria algo destrutivo que não estava no pedido (por exemplo, uma mudança que apaga dados do banco).
@@ -44,7 +44,7 @@ Antes de publicar, mostre em uma mensagem o que vai ao ar, para a pessoa saber o
 Se vai ao ar algo que ela não sabe que estava na `dev` (por exemplo, mudanças de outra conversa ou de outra pessoa), aí sim pare: mostre a lista e pergunte se publica tudo junto.
 
 ## 4. Publique
-1. Abra o pedido de publicação e junte, pelo GitHub:
+1. Abra o pedido de publicação e junte em seguida, pelo GitHub, sem perguntar nada entre um e outro:
    `gh pr create --base main --head dev --title "<resumo do que vai ao ar>" --body "<lista das mudanças>"`
    `gh pr merge --merge` (use `--merge`, nunca `--squash` ou `--rebase`: eles fazem a `main` e a `dev` divergirem; e nunca `--delete-branch`: a `dev` fica).
    Se o GitHub exigir que os testes passem antes, espere com `gh pr checks --watch`.
@@ -56,3 +56,10 @@ Se vai ao ar algo que ela não sabe que estava na `dev` (por exemplo, mudanças 
 2. Se passou, abra o endereço do site (está no workflow, no README ou pergunte) e confira que a mudança está lá.
 3. Conte em linguagem simples o que foi ao ar: "Publiquei. Já está no ar em <endereço>:" seguido das mudanças, uma por linha.
 4. Se a publicação falhou, diga com todas as letras o que quebrou, se o site continua no ar com a versão anterior, e o próximo passo. Para tirar do ar uma mudança que deu problema, desfaça num rascunho com uma versão nova (`git revert`) e publique de novo por esta skill.
+
+## Deixar engatilhado
+Só quando a pessoa pede para deixar pronto e esperar o ok dela ("deixa pronto para ir ao ar quando eu liberar", "engatilha a publicação"). Não é o dia a dia: sem esse pedido, o pedido de junção nunca fica esperando.
+1. Faça os passos 1, 2 e 3 (o "Publicando em" vira "Pronto para ir ao ar, esperando o seu ok:").
+2. Abra o pedido sem juntar: `gh pr create --base main --head dev --title "<resumo do que vai ao ar>" --body "<lista das mudanças>"`.
+3. Ponha em PENDÊNCIAS, com o link, repetido a cada resposta: "Pronto para ir ao ar, esperando seu ok: <link>".
+4. Quando ela liberar, veja de novo o que vai ao ar (`git fetch` e `git log --oneline origin/main..origin/dev`): o pedido acompanha a `dev`, então o que entrou nela depois também vai junto. Se entrou algo que ela não viu, mostre e pergunte se publica tudo junto. Depois `gh pr merge <número> --merge` e siga os passos 4.3 e 5.

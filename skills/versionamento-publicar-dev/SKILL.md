@@ -21,7 +21,7 @@ Se não existe, o projeto não tem ambiente de testes. Não crie a `dev` por con
 2. Traga as novidades da `dev` para o rascunho: `git pull --no-rebase origin dev`. Se der conflito, siga a skill `fabrica-de-asas:versionamento-fundir`.
 3. Rode os testes do projeto. Teste falhando não vai para o ambiente de testes: pare e diga o que quebrou.
 4. Junte o rascunho na `dev`:
-   - Com cópia no GitHub: `gh pr create --base dev --head <rascunho> --title "<resumo>" --body "<lista das mudanças>"` e `gh pr merge --merge --delete-branch`. Se o GitHub exigir que os testes passem antes, espere com `gh pr checks --watch`.
+   - Com cópia no GitHub: `gh pr create --base dev --head <rascunho> --title "<resumo>" --body "<lista das mudanças>"` e `gh pr merge --merge --delete-branch`, em seguida, sem perguntar nada entre um e outro: o pedido de junção não fica esperando aprovação. Se o GitHub exigir que os testes passem antes, espere com `gh pr checks --watch`.
    - Sem cópia no GitHub: `git switch dev`, `git merge <rascunho>` e `git branch -d <rascunho>`.
 5. Fique na `dev` atualizada: `git switch dev` e `git pull --no-rebase`. O próximo assunto começa num rascunho novo.
 
@@ -34,5 +34,5 @@ Se não houver, diga em linguagem simples e pare:
 ## 3. Acompanhe e confira
 1. `gh run list --branch dev --limit 1` e `gh run watch <id> --exit-status`.
 2. Se passou, abra o endereço de testes (está no workflow, no README ou pergunte) e confira que a mudança está lá.
-3. Conte: "Publiquei no ambiente de testes: <endereço>. Confira por lá; quando estiver tudo certo, é só pedir para colocar no ar."
+3. Conte: "Publiquei no ambiente de testes: <endereço>. Confira por lá." e ofereça o próximo degrau com uma pergunta só: "Publico em produção?". O sim vale para o caminho inteiro (skill `fabrica-de-asas-no-ar:versionamento-publicar-prod`).
 4. Se falhou, diga o que quebrou e o próximo passo, sem jargão.
